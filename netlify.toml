@@ -1,0 +1,21 @@
+# Site estático: sem build, publica a pasta slide/
+[build]
+  publish = "slide"
+  command = ""
+
+# A raiz do site abre a apresentação
+[[redirects]]
+  from = "/"
+  to = "/presentation.html"
+  status = 200
+
+# HTML sempre atualizado; imagens e vídeos em cache por 1 dia
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
